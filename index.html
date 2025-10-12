@@ -6,92 +6,194 @@
     <title>Моє Портфоліо</title>
     
     <style>
+        /* --- ОСНОВНІ ЗМІННІ ДЛЯ КОЛЬОРІВ --- */
+        :root {
+            --bg-color: #f0f2f5;
+            --container-bg-color: #ffffff;
+            --text-color: #333;
+            --header-color: #64004b;
+            --border-color: #eee;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- СТИЛІ ДЛЯ ТЕМНОЇ ТЕМИ --- */
+        body.dark-mode {
+            --bg-color: #1a1a1a;
+            --container-bg-color: #2c2c2c;
+            --text-color: #e0e0e0;
+            --header-color: #d9ff00;
+            --border-color: #444;
+            --shadow-color: rgba(0, 0, 0, 0.4);
+        }
+
         body {
-            background-color: #f0f2f5;
-            color: #333;
+            background-color: var(--bg-color);
+            color: var(--text-color);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             line-height: 1.6;
             margin: 0;
             padding: 20px;
+            transition: background-color 0.3s, color 0.3s;
         }
 
         .container {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
-            background-color: #ffffff;
+            background-color: var(--container-bg-color);
             padding: 20px 40px;
             border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 12px var(--shadow-color);
+            transition: background-color 0.3s;
         }
 
         header {
             text-align: center;
-            border-bottom: 1px solid #eee;
+            border-bottom: 1px solid var(--border-color);
             padding-bottom: 20px;
             margin-bottom: 20px;
+            position: relative;
         }
 
         h1 {
-            color: #0056b3;
+            color: var(--header-color);
             margin-bottom: 5px;
         }
 
         header p {
             font-style: italic;
-            color: #666;
+            color: #888;
             margin-top: 0;
         }
 
+        .photo-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-photo {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            /* border: 4px solid #0056b3; -- ЦЕЙ РЯДОК ВИДАЛЕНО */
+        }
+
         h2 {
-            color: #0056b3;
-            border-bottom: 2px solid #0056b3;
+            color: var(--header-color);
+            /* border-bottom: 2px solid #0056b3; -- ЦЕЙ РЯДОК ВИДАЛЕНО */
             padding-bottom: 5px;
-            margin-top: 30px;
+            margin-top: 0; /* Змінено для кращого вигляду в блоках */
+        }
+
+        /* --- КОНТЕЙНЕР ДЛЯ ГОРИЗОНТАЛЬНИХ БЛОКІВ --- */
+        .features-container {
+            display: flex;
+            gap: 20px; /* Відстань між блоками */
+            justify-content: space-between;
+            flex-wrap: wrap; /* Дозволяє блокам переноситись на новий рядок на малих екранах */
+        }
+
+        .features-container > section {
+            flex: 1; /* Кожен блок займає однакову ширину */
+            min-width: 200px; /* Мінімальна ширина блоку */
+            background-color: var(--bg-color);
+            padding: 20px;
+            border-radius: 8px;
         }
 
         ul {
-            list-style-type: square;
+            list-style-type: "✓ ";
             padding-left: 20px;
+        }
+
+        /* --- НОВИЙ БЛОК ДЛЯ КОНТАКТІВ --- */
+        #contact {
+            margin-top: 40px;
+            padding: 20px;
+            text-align: center;
+            background-color: var(--bg-color);
+            border-radius: 8px;
+        }
+
+        #contact a {
+            color: var(--header-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        #contact a:hover {
+            text-decoration: underline;
         }
 
         footer {
             text-align: center;
             margin-top: 40px;
             padding-top: 20px;
-            border-top: 1px solid #eee;
+            border-top: 1px solid var(--border-color);
             font-size: 0.9em;
             color: #888;
         }
+        
+        /* --- КНОПКА ДЛЯ ЗМІНИ ТЕМИ --- */
+        .theme-switcher {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 8px 12px;
+            background-color: var(--header-color);
+            color: var(--container-bg-color);
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
     </style>
 </head>
 <body>
 
     <div class="container">
         <header>
+            <button class="theme-switcher" id="theme-toggle-btn">Темна тема</button>
             <h1>Ковальжі Сергій</h1>
             <p>Лабораторна робота номер 2</p>
         </header>
 
+        <div class="photo-container">
+            <img src="https://i.pinimg.com/736x/06/35/2f/06352fccc05365a20327a6af86fd9d7b.jpg" alt="Фотографія Сергія Ковальжі" class="profile-photo">
+        </div>
+        
         <main>
-            <section id="about">
-                <h2>Про мене</h2>
-                <p>Привіт! Я створюю цей простий сайт в рамках лабраторної роботи. Мені цікаве програмування, розробка мобільних застосунків та вирішення складних завдань.</p>
-            </section>
+            <div class="features-container">
+                <section id="about">
+                    <h2>Про мене</h2>
+                    <p>Привіт! Я створюю цей простий сайт в рамках лабраторної роботи. Мені цікаве програмування, розробка мобільних застосунків та вирішення складних завдань.</p>
+                </section>
 
-            <section id="skills">
-                <h2>Мої навички</h2>
-                <ul>
-                    <li>HTML та CSS</li>
-                    <li>Python</li>
-                    <li>Java та Android</li>
-                    <li>Git та GitHub</li>
-                    <li>UML-моделювання</li>
-                </ul>
-            </section>
-            
-            <section id="projects">
-                <h2>Мої проєкти</h2>
-                <p>Зараз я працюю над навчальним проєктом - системою для керування правами доступу користувачів. Це включає розробку вимог, проєктування архітектури та оцінку трудомісткості.</p>
+                <section id="skills">
+                    <h2>Мої навички</h2>
+                    <ul>
+                        <li>HTML та CSS</li>
+                        <li>Python</li>
+                        <li>Java та Android</li>
+                        <li>Git та GitHub</li>
+                        <li>UML-моделювання</li>
+                    </ul>
+                </section>
+                
+                <section id="projects">
+                    <h2>Мої проєкти</h2>
+                    <p>Зараз я працюю над навчальним проєктом - системою для керування правами доступу користувачів. Це включає розробку вимог, проєктування архітектури та оцінку трудомісткості.</p>
+                </section>
+            </div>
+
+            <section id="contact">
+                <h2>Зв'яжіться зі мною</h2>
+                <p>Ви можете написати мені на пошту або знайти мене в соціальних мережах.</p>
+                <p>
+                    <a href="mailto:example@email.com">kovalzhis@gmail.com</a> | 
+                    <a href="https://github.com/teosso" target="_blank">GitHub</a>
+                </p>
             </section>
         </main>
 
@@ -99,6 +201,22 @@
             <p>&copy; 2025 Мій перший сайт</p>
         </footer>
     </div>
+
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle-btn');
+        const body = document.body;
+
+        themeToggleBtn.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+
+            // Змінюємо текст на кнопці
+            if (body.classList.contains('dark-mode')) {
+                themeToggleBtn.textContent = 'Світла тема';
+            } else {
+                themeToggleBtn.textContent = 'Темна тема';
+            }
+        });
+    </script>
 
 </body>
 </html>
